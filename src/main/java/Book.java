@@ -82,21 +82,26 @@ public class Book {
     }
 
     // Setters
-    public void setAvailableCopies(int copies) {
-        this.availableCopies = copies;
-        this.available = (copies > 0);
-    }
 
     /**
      * Decrements available copies when book is checked out.
      */
     public void checkout() {
+
         if (availableCopies > 0) {
             availableCopies--;
         }
         this.available = (availableCopies > 0);
     }
 
+    public boolean checkoutBook(){
+        if (availableCopies <= 0) {
+            return false;
+        }
+        availableCopies--;
+        available = (availableCopies > 0);
+        return true;
+    }
     /**
      * Increments available copies when book is returned.
      */
@@ -107,7 +112,7 @@ public class Book {
         this.available = (availableCopies > 0);
     }
 
-    public void resetAvailability() {
+    private void resetAvailability() {
         this.availableCopies = this.totalCopies;
         this.available = true;
     }
