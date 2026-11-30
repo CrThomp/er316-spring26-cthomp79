@@ -311,17 +311,16 @@ public class Checkout {
      * Processes a book return.
      * Calculates any overdue fines and updates patron/book status.
      *
-     * @param isbn The ISBN of the book being returned
+     * @param book The BOOK of the book being returned
      * @param patron The patron returning the book
      * @return Fine amount charged (0.0 if not overdue)
      */
-    public double returnBook(String isbn, Patron patron) {
-        if (patron == null || !patron.hasBookCheckedOut(isbn)) {
+    public double returnBook(Book book, Patron patron) {
+        if(book == null || patron == null) {
             return -1.0;
         }
-
-        Book book = bookList.get(isbn);
-        if (book == null) {
+        String isbn = book.getIsbn();
+        if (isbn == null || !patron.hasBookCheckedOut(isbn)) {
             return -1.0;
         }
 
