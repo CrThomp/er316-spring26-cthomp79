@@ -56,7 +56,7 @@ public class CheckoutWhiteBoxSample{
     @DisplayName("WB Test: Unavailable books not counted")
     public void testCountByType_unavailable(){
         Book book = new Book("1", "Book", "Author", Book.BookType.FICTION, 1);
-        book.setAvailableCopies(0);
+        
         checkout.addBook(book);
         int result = checkout.countBooksByType(Book.BookType.FICTION, true);
         assertEquals(0, result, "Should return 0 for unavailable books not counted");

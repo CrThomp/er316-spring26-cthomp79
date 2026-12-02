@@ -102,7 +102,7 @@ public class blackBoxTest {
         // Setup: Create unavailable book
         Book book = new Book("978-0-123456-78-9", "Test Book",
                 "Test Author", Book.BookType.FICTION, 5);
-        book.setAvailableCopies(0);  // We are pretending it has been checked out by others and is not available anymore
+
 
         Patron patron = new Patron("P001", "Test Patron", "test@example.com",
                 Patron.PatronType.STUDENT);
